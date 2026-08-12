@@ -55,6 +55,7 @@
 - 锐捷交换机 / 锐捷路由器（RGOS）
 
 API Key 自动读取 `tools/deepseek_api_key.token`，无需手动输入。
+自行创建在该路径创建deepseek_api_key.token，并将deepseek的API放到该路径中。
 
 ### 🧮 计算工具（10 张）
 

@@ -1,0 +1,151 @@
+/* ============================================================
+ * styles/common.css — 共享控件样式（轻量版，V1 蓝色主题）
+ *
+ * 从全部功能组件提取的「通用控件类」默认值（取最常见变体）。
+ * 组件内若有个性化变体（如 .btn 36px、.ipt flex 布局差异），
+ * 保留在组件 scoped 样式中——scoped 特异性更高，会覆盖这里的默认值。
+ *
+ * 调整这里 = 全局生效（所有组件的按钮/输入框/状态区一次改到位）。
+ * ============================================================ */
+
+/* ===== 模块容器 ===== */
+.module {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.module-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: #111827;
+}
+
+/* ===== 操作分组 ===== */
+.group {
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+.group-label {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.tool-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.check-time { font-size: 12px; color: #9ca3af; }
+.copy-msg { font-size: 12px; color: #16a34a; }
+
+/* ===== 按钮 ===== */
+.btn {
+  flex-shrink: 0;
+  height: 38px;
+  padding: 0 20px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #374151;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.btn:hover:not(:disabled) { border-color: #2563eb; color: #2563eb; }
+.btn.primary {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+.btn.primary:hover:not(:disabled) { background: #1d4ed8; }
+.btn.stop { background: #dc2626; border-color: #dc2626; color: #ffffff; }
+.btn.stop:hover { background: #b91c1c; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ===== 输入框 ===== */
+.ipt {
+  flex: 1;
+  min-width: 160px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #1f2937;
+  background: #ffffff;
+  outline: none;
+  transition: border-color .15s;
+}
+.ipt:focus { border-color: #2563eb; }
+.ipt:disabled { opacity: .5; }
+
+/* ===== 加载 / 空 / 错误状态区 ===== */
+.state-box {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.state-text { font-size: 13px; color: #9ca3af; }
+.state-text.error { color: #dc2626; }
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== 等宽字体（命令/数据） ===== */
+.mono {
+  font-family: Consolas, Menlo, monospace;
+  font-size: 12.5px;
+}
+
+/* ===== 结果输出区（流式/文本） ===== */
+.result-box {
+  flex: 1;
+  min-height: 0;
+  margin-top: 6px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px;
+  overflow: auto;
+}
+.result-text {
+  font-family: Consolas, Menlo, "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #0f172a;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* ===== 结果表格 ===== */
+.table-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  padding-right: 6px;
+}
+.table-foot {
+  position: sticky;
+  bottom: 0;
+  background: #f8fafc;
+  border-top: 1px solid #e5e7eb;
+  font-size: 12px;
+  color: #9ca3af;
+  padding: 8px 12px;
+}

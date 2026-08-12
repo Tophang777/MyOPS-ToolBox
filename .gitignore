@@ -1,0 +1,22 @@
+# ===== 依赖与构建产物 =====
+node_modules/
+dist/
+release/
+
+# ===== 密钥与敏感信息（绝不入库！） =====
+tools/deepseek_api_key.token
+*.token
+*.key
+*.pem
+
+# ===== 日志 =====
+logs/
+*.log
+*.log.old
+
+# ===== 系统与编辑器杂项 =====
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
